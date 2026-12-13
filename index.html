@@ -1,119 +1,472 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEE | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Lee Huailin 李怀林 — Mechanical Engineering</title>
+<meta name="description" content="Lee Huailin (李怀林), mechanical engineering student at PolyU building toward intelligent robotics. Chongqing → Hong Kong → Singapore." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#edf0f3; --panel:#f7f9fb; --ink:#11161d; --muted:#5b6572;
+    --line:#c9d1da; --line-soft:#dbe1e8; --accent:#e84e0f; --accent-ink:#fff;
+    --grid:rgba(17,22,29,.055);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0f14; --panel:#11171f; --ink:#e9eef4; --muted:#93a0ae;
+      --line:#2a333f; --line-soft:#1d242e; --accent:#ff6a2b; --accent-ink:#140a05;
+      --grid:rgba(233,238,244,.05);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent); color:var(--accent-ink)}
+  a{color:inherit}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 clamp(20px,5vw,56px)}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:56px}
+  .brand{font-weight:800; letter-spacing:.02em; text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-height:44px}
+  .brand .dot{width:10px;height:10px;background:var(--accent);display:inline-block}
+  .brand small{font-weight:500; color:var(--muted); letter-spacing:.14em}
+  .nav-links{display:flex; gap:4px; align-items:center}
+  .nav-links a{
+    text-decoration:none; font-size:14px; font-weight:500; color:var(--muted);
+    padding:10px 12px; min-height:44px; display:inline-flex; align-items:center;
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.gh{color:var(--ink); border:1px solid var(--line); padding:8px 14px; margin-left:8px}
+  .nav-links a.gh:hover{border-color:var(--accent); color:var(--accent)}
+  @media (max-width:640px){ .nav-links a:not(.gh){display:none} .brand small{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:44px 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(24px,4vw,64px); align-items:center;
+    padding-top:clamp(48px,8vw,96px); padding-bottom:clamp(40px,6vw,72px);
+  }
+  .hero-grid > *{min-width:0}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:640px){
+    h1{font-size:clamp(44px,14.5vw,64px)}
+    .hero .tag{font-size:11.5px; line-height:1.7}
+    .route{font-size:12.5px; gap:8px}
+    .route .stop{padding:6px 9px}
+    .btn{padding:12px 16px; font-size:14.5px}
+  }
+  .hero .tag{
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--accent);
+    letter-spacing:.06em; margin:0 0 18px;
+  }
+  h1{
+    margin:0; font-size:clamp(52px,9vw,104px); line-height:.98;
+    font-weight:800; letter-spacing:-.02em; text-transform:uppercase;
+  }
+  h1 .cn{
+    display:block; font-size:clamp(20px,3vw,28px); font-weight:600;
+    letter-spacing:.55em; color:var(--muted); margin-top:18px; text-transform:none;
+  }
+  .lede{
+    margin:28px 0 0; font-size:clamp(19px,2.6vw,25px); line-height:1.4;
+    font-weight:500; max-width:26em;
+  }
+  .lede em{font-style:normal; color:var(--accent)}
+  .route{
+    margin-top:36px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+    font-family:"IBM Plex Mono",monospace; font-size:13.5px;
+  }
+  .route .stop{border:1px solid var(--line); background:var(--panel); padding:7px 12px}
+  .route .stop b{font-weight:500}
+  .route .stop span{color:var(--muted)}
+  .route .arrow{color:var(--accent); font-weight:500}
+  .hero-cta{margin-top:36px; display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; min-height:48px;
+    padding:12px 22px; text-decoration:none; font-weight:600; font-size:15px;
+    border:1px solid var(--ink);
+  }
+  .btn.solid{background:var(--ink); color:var(--bg)}
+  .btn.solid:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent)}
+
+  .fig-box{
+    border:1px solid var(--line); background:var(--panel); position:relative; margin:0;
+  }
+  .fig-head{
+    display:flex; justify-content:space-between; gap:12px; padding:10px 14px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted);
+  }
+  .fig-head b{color:var(--ink); font-weight:500}
+  .fig-body{
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .fig-body svg{display:block; width:100%; height:auto}
+  .map-leg{stroke:var(--muted); stroke-width:1.6; stroke-dasharray:6 5; fill:none}
+  .map-leg-next{stroke:var(--accent)}
+  .map-ring{fill:var(--panel); stroke:var(--ink); stroke-width:2}
+  .map-ring-next{stroke:var(--accent); stroke-dasharray:4 3}
+  .map-dot{fill:var(--muted)}
+  .map-dot-now{fill:var(--accent)}
+  .map-city{font-family:"Archivo","PingFang SC","Microsoft YaHei",sans-serif; font-size:19px; font-weight:800; letter-spacing:.03em; fill:var(--ink)}
+  .map-cn{font-size:14px; font-weight:600; fill:var(--muted)}
+  .map-coord{font-family:"IBM Plex Mono",monospace; font-size:12px; fill:var(--muted)}
+  .map-status{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; fill:var(--muted)}
+  .map-status-now{fill:var(--accent)}
+  .map-note{font-family:"IBM Plex Mono",monospace; font-size:11px; fill:var(--muted)}
+  .fig-foot{
+    display:flex; justify-content:space-between; gap:12px; padding:10px 14px;
+    border-top:1px solid var(--line-soft);
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted);
+  }
+  .fig-foot .now{color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(56px,8vw,96px) 0}
+  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:clamp(28px,4vw,48px)}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace; color:var(--accent); font-size:14px}
+  .sec-head h2{margin:0; font-size:clamp(30px,4.5vw,44px); font-weight:800; letter-spacing:-.015em}
+  .sec-head .cn{color:var(--muted); font-size:16px; font-weight:500; letter-spacing:.3em}
+  .sec-head::after{content:""; flex:1; border-top:1px solid var(--line); transform:translateY(-6px)}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(28px,5vw,72px)}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+  .about-text p{margin:0 0 20px; font-size:17.5px; line-height:1.7; max-width:36em}
+  .about-text p:first-child{font-size:20px; font-weight:500; line-height:1.55}
+  .about-text strong{font-weight:700}
+  .spec{border:1px solid var(--line); background:var(--panel); align-self:start}
+  .spec h3{
+    margin:0; padding:12px 18px; font-size:12px; letter-spacing:.14em; font-weight:600;
+    border-bottom:1px solid var(--line-soft); color:var(--muted);
+    font-family:"IBM Plex Mono",monospace; text-transform:uppercase;
+  }
+  .spec dl{margin:0}
+  .spec .row{display:grid; grid-template-columns:118px 1fr; gap:16px; padding:13px 18px; border-bottom:1px solid var(--line-soft)}
+  .spec .row:last-child{border-bottom:0}
+  .spec dt{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); padding-top:3px; text-transform:uppercase; letter-spacing:.05em}
+  .spec dd{margin:0; font-size:15px; font-weight:500}
+  .spec dd span{color:var(--muted); font-weight:400}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+  .chip{border:1px solid var(--line); padding:7px 13px; font-size:13.5px; font-weight:500; background:var(--panel)}
+  .chip i{font-style:normal; color:var(--accent); margin-right:7px; font-family:"IBM Plex Mono",monospace; font-size:11px}
+
+  /* projects */
+  .projects{border-top:1px solid var(--line)}
+  .proj{
+    display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:clamp(16px,3vw,40px);
+    padding:clamp(26px,4vw,40px) 8px; border-bottom:1px solid var(--line);
+    text-decoration:none; align-items:start; position:relative;
+    transition:background .18s ease;
+  }
+  a.proj:hover{background:var(--panel)}
+  a.proj:hover .proj-title{color:var(--accent)}
+  a.proj:hover .proj-go{transform:translate(3px,-3px); color:var(--accent)}
+  .proj .idx{font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:14px; padding-top:8px}
+  .proj-title{margin:0; font-size:clamp(24px,3.6vw,36px); font-weight:800; letter-spacing:-.01em; line-height:1.12; transition:color .18s ease}
+  .proj-title .cn{font-size:.55em; font-weight:600; color:var(--muted); letter-spacing:.12em; margin-left:12px; white-space:nowrap}
+  .proj-desc{margin:12px 0 0; color:var(--muted); font-size:16px; line-height:1.65; max-width:44em}
+  .proj-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .proj-meta span{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted);
+    border:1px solid var(--line-soft); padding:4px 9px; background:var(--bg);
+  }
+  .proj-go{font-size:26px; line-height:1; padding-top:8px; transition:transform .18s ease, color .18s ease}
+  .proj .no-link{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted); padding-top:14px; white-space:nowrap}
+  @media (max-width:640px){
+    .proj{grid-template-columns:40px minmax(0,1fr) auto; padding-left:0; padding-right:0}
+    .proj-title .cn{display:block; margin:6px 0 0}
+  }
+
+  /* journey */
+  .journey{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border:1px solid var(--line); background:var(--panel); position:relative;
+  }
+  .leg{padding:clamp(24px,3.5vw,40px); position:relative}
+  .leg + .leg{border-left:1px solid var(--line-soft)}
+  .leg .pin{
+    width:13px; height:13px; border:3px solid var(--bg); background:var(--muted);
+    border-radius:50%; outline:1px solid var(--line); margin-bottom:22px;
+  }
+  .leg.now .pin{background:var(--accent)}
+  .leg.next .pin{background:var(--panel); border-color:var(--panel); outline:2px dashed var(--accent)}
+  .leg .when{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--accent); letter-spacing:.05em}
+  .leg h3{margin:8px 0 4px; font-size:26px; font-weight:800}
+  .leg h3 span{color:var(--muted); font-size:16px; font-weight:600; letter-spacing:.25em; margin-left:10px}
+  .leg p{margin:10px 0 0; color:var(--muted); font-size:15px; line-height:1.65}
+  .leg .state{
+    display:inline-block; margin-top:18px; font-family:"IBM Plex Mono",monospace; font-size:11px;
+    letter-spacing:.1em; padding:4px 9px; border:1px solid var(--line); color:var(--muted);
+  }
+  .leg.now .state{border-color:var(--accent); color:var(--accent)}
+  @media (max-width:760px){
+    .journey{grid-template-columns:1fr}
+    .leg + .leg{border-left:0; border-top:1px solid var(--line-soft)}
+  }
+
+  /* contact */
+  .contact{border-top:1px solid var(--line); background:var(--panel)}
+  .contact-in{padding-top:clamp(56px,8vw,96px); padding-bottom:clamp(56px,8vw,96px)}
+  .contact h2{margin:0; font-size:clamp(38px,7vw,72px); font-weight:800; letter-spacing:-.02em; line-height:1.05}
+  .contact h2 span{color:var(--accent)}
+  .contact p{margin:20px 0 34px; color:var(--muted); font-size:17px; max-width:34em; line-height:1.65}
+  footer{border-top:1px solid var(--line-soft)}
+  .foot-in{
+    display:flex; flex-wrap:wrap; gap:10px 28px; justify-content:space-between;
+    padding-top:22px; padding-bottom:30px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+  }
+  .foot-in a{color:var(--muted); text-decoration:none; padding:6px 0}
+  .foot-in a:hover{color:var(--accent)}
+
+  /* content is visible by default; no scroll-gated hiding */
+</style>
 </head>
 <body>
-    <canvas id="bg-canvas"></canvas>
-    <nav>
-        <div class="logo">LEE<span>(polyu)</span></div>
-        <div class="nav-right">
-            <div class="nav-links">
-                <a href="index.html" class="active" data-i18n="nav_home">首页</a>
-                <a href="projects.html" data-i18n="nav_projects">项目展示集</a>
-                <a href="background.html" data-i18n="nav_bg">个人背景</a>
-                <a href="about.html" data-i18n="nav_about">关于我</a>
-                <a href="contact.html" data-i18n="nav_contact">联系我</a>
-            </div>
-            <div class="lang-selector">
-                <select id="lang-select" onchange="setLanguage(this.value)">
-                    <option value="zh">简体中文</option>
-                    <option value="zht">繁體中文</option>
-                    <option value="en">English</option>
-                </select>
-            </div>
-        </div>
-        <button class="hamburger" id="hamburger" aria-label="导航菜单" aria-expanded="false" type="button">&#9776;</button>
-    </nav>
 
-    <main class="container home">
-        <section class="hero reveal">
-            <p class="eyebrow" data-i18n="hero_badge">机器人 · 机械 · 自动化</p>
-            <h1>LEE HUAILIN</h1>
-            <p id="typewriter" class="typewriter"></p>
-            <p class="hero-desc" data-i18n="hero_desc">
-                做机器人和自动化，在 PolyU 念机械工程本科。从硬件设计到控制算法，喜欢把一整套系统从头捋清楚。
-            </p>
-            <div class="hero-actions">
-                <a href="projects.html" class="btn btn-primary" data-i18n="view_works">浏览项目</a>
-                <a href="contact.html" class="btn btn-ghost" data-i18n="hero_contact">联系我</a>
-            </div>
-        </section>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="dot"></span>LEE HUAILIN <small>李怀林</small></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+      <a class="gh" href="https://github.com/Leehuailin" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
 
-        <section class="stats reveal">
-            <div class="stat-card">
-                <small data-i18n="stat_1_label">项目经验</small>
-                <strong data-i18n="stat_1_value">10+</strong>
-            </div>
-            <div class="stat-card">
-                <small data-i18n="stat_2_label">机器人方向</small>
-                <strong data-i18n="stat_2_value">3年</strong>
-            </div>
-            <div class="stat-card">
-                <small data-i18n="stat_3_label">跨校协作</small>
-                <strong data-i18n="stat_3_value">PolyU × NTU</strong>
-            </div>
-        </section>
-
-        <section class="reveal">
-            <h2 class="section-title" data-i18n="home_projects_title">精选项目</h2>
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all" data-i18n="filter_all">全部</button>
-                <button class="filter-btn" data-filter="robotics" data-i18n="filter_robotics">机器人</button>
-                <button class="filter-btn" data-filter="embedded" data-i18n="filter_embedded">嵌入式</button>
-                <button class="filter-btn" data-filter="mechatronics" data-i18n="filter_mechatronics">机电系统</button>
-            </div>
-            <div class="project-grid">
-                <article class="project-card" data-category="robotics">
-                    <h3 data-i18n="p1_title">PolyU Robocon 运动控制架构</h3>
-                    <p data-i18n="p1_desc">在 Robocon 负责运动控制，做了多传感器融合定位，机械臂响应速度明显快了。</p>
-                    <button class="mini-btn detail-toggle" data-i18n="show_more">展开详情</button>
-                    <div class="project-extra" data-i18n="p1_more">主要负责路径规划联调和运动学标定，比赛现场的容错策略也是我设计的。</div>
-                </article>
-                <article class="project-card" data-category="embedded">
-                    <h3 data-i18n="p2_title">模块化智能节水阀门</h3>
-                    <p data-i18n="p2_desc">用嵌入式做了套节水阀门，能自动检测流量并控制阀门，硬件系统从头设计的。</p>
-                    <button class="mini-btn detail-toggle" data-i18n="show_more">展开详情</button>
-                    <div class="project-extra" data-i18n="p2_more">从传感器采样到阀门控制逻辑，包括低功耗通信，全部做了闭环验证。</div>
-                </article>
-                <article class="project-card" data-category="mechatronics">
-                    <h3 data-i18n="p3_title">机械臂末端执行器快速迭代</h3>
-                    <p data-i18n="p3_desc">反复迭代了几版末端执行器，换了材料、调了结构，抓取更稳，整体轻了不少。</p>
-                    <button class="mini-btn detail-toggle" data-i18n="show_more">展开详情</button>
-                    <div class="project-extra" data-i18n="p3_more">结合仿真和实测数据一起看，把迭代周期压下来了，装配也顺手了很多。</div>
-                </article>
-            </div>
-        </section>
-
-        <section class="reveal">
-            <h2 class="section-title" data-i18n="skills_title">核心技能</h2>
-            <div class="chips">
-                <span>ROS / C++</span>
-                <span>Python</span>
-                <span>Embedded Systems</span>
-                <span>CAD / SolidWorks</span>
-                <span>Control & Kinematics</span>
-            </div>
-        </section>
-
-        <section class="cta reveal">
-            <h2 data-i18n="cta_title">有什么项目想聊聊？</h2>
-            <p data-i18n="cta_desc">不管是合作还是技术交流，发消息就好，我回复比较快。</p>
-            <a href="contact.html" class="btn btn-primary" data-i18n="contact_title">即刻联络</a>
-        </section>
-    </main>
-
-    <button class="floating-top" id="to-top" title="返回顶部" aria-label="返回顶部" type="button">
-        ↑
-    </button>
-
-    <div class="container" style="padding-top: 0;">
-        <div class="footer-note" data-i18n="footer_note">动手为主，少废话。</div>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="tag">// BEng Mechanical Engineering · PolyU · Year 2</p>
+      <h1>Lee<br />Huailin<span class="cn">李怀林</span></h1>
+      <p class="lede">Mechanical engineering student building toward <em>intelligent robotics</em> — from mechanisms and statics to code that moves things.</p>
+      <div class="route" aria-label="Chongqing to Hong Kong to Singapore">
+        <span class="stop"><b>Chongqing</b> <span>重庆</span></span>
+        <span class="arrow">——&gt;</span>
+        <span class="stop"><b>Hong Kong</b> <span>香港 · PolyU</span></span>
+        <span class="arrow">——&gt;</span>
+        <span class="stop"><b>Singapore</b> <span>新加坡 · NTU ’27</span></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn solid" href="#projects">See projects</a>
+        <a class="btn ghost" href="https://github.com/Leehuailin" target="_blank" rel="noopener">github.com/Leehuailin ↗</a>
+      </div>
     </div>
 
-    <script src="main.js"></script>
+    <figure class="fig-box">
+      <div class="fig-head"><span><b>FIG. 01</b> — TRAJECTORY 轨迹</span><span>CQ → HK → SG</span></div>
+      <div class="fig-body">
+        <svg viewBox="0 0 560 360" role="img" aria-label="Route schematic: Chongqing, origin; Hong Kong, now studying at PolyU in year 2; Singapore, next, NTU exchange January to May 2027.">
+          <!-- legs -->
+          <path class="map-leg" d="M190 64 L330 168" />
+          <path class="map-leg map-leg-next" d="M330 168 L150 298" />
+          <!-- north arrow -->
+          <g>
+            <path d="M524 58 L524 30 M516 40 L524 28 L532 40" stroke="var(--muted)" stroke-width="1.6" fill="none" />
+            <text class="map-note" x="524" y="76" text-anchor="middle">N</text>
+          </g>
+          <!-- Chongqing -->
+          <circle class="map-ring" cx="190" cy="64" r="10" />
+          <circle class="map-dot" cx="190" cy="64" r="3.5" />
+          <text class="map-city" x="168" y="58" text-anchor="end">CHONGQING <tspan class="map-cn">重庆</tspan></text>
+          <text class="map-coord" x="168" y="80" text-anchor="end">29.56°N · 106.55°E</text>
+          <text class="map-status" x="168" y="100" text-anchor="end">ORIGIN · HOME</text>
+          <!-- Hong Kong -->
+          <circle class="map-ring" cx="330" cy="168" r="11" />
+          <circle class="map-dot-now" cx="330" cy="168" r="4.5" />
+          <text class="map-city" x="356" y="162">HONG KONG <tspan class="map-cn">香港</tspan></text>
+          <text class="map-coord" x="356" y="184">22.32°N · 114.17°E</text>
+          <text class="map-status map-status-now" x="356" y="204">● NOW — POLYU · YEAR 2</text>
+          <!-- Singapore -->
+          <circle class="map-ring map-ring-next" cx="150" cy="298" r="10" />
+          <circle class="map-dot" cx="150" cy="298" r="3.5" />
+          <text class="map-city" x="176" y="292">SINGAPORE <tspan class="map-cn">新加坡</tspan></text>
+          <text class="map-coord" x="176" y="314">1.35°N · 103.82°E</text>
+          <text class="map-status" x="176" y="334">NEXT — NTU · JAN–MAY 2027</text>
+        </svg>
+      </div>
+      <div class="fig-foot">
+        <span><span class="now">●</span> current position: Hong Kong</span>
+        <span>schematic · not to scale</span>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">01</span><h2>About</h2><span class="cn">关于</span></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I’m Lee, from Chongqing, now studying mechanical engineering at The Hong Kong Polytechnic University.</p>
+          <p>My degree starts with the classical core — statics, mechanics, design — and I plan to move into the <strong>Intelligent Robotics Engineering</strong> direction, where those fundamentals meet sensing, control and software. The trajectory above is the plan in miniature: Chongqing to Hong Kong for the degree, then Singapore for a semester of exchange.</p>
+          <p>In <strong>January–May 2027</strong> I’ll be on exchange at <strong>Nanyang Technological University</strong> in Singapore under the GEM Trailblazer programme — one semester to study, build, and see how another engineering school does it.</p>
+          <div class="chips" aria-label="Interests">
+            <span class="chip"><i>◦</i>Robotics</span>
+            <span class="chip"><i>◦</i>Mechanical design</span>
+            <span class="chip"><i>◦</i>Python</span>
+            <span class="chip"><i>◦</i>JavaScript</span>
+            <span class="chip"><i>◦</i>HTML</span>
+          </div>
+        </div>
+        <aside class="spec reveal" aria-label="Profile summary">
+          <h3>Spec sheet</h3>
+          <dl>
+            <div class="row"><dt>Name</dt><dd>Lee Huailin <span>李怀林</span></dd></div>
+            <div class="row"><dt>From</dt><dd>Chongqing, China <span>重庆</span></dd></div>
+            <div class="row"><dt>Programme</dt><dd>BEng Mechanical Engineering, Year 2 <span>— PolyU, Hong Kong</span></dd></div>
+            <div class="row"><dt>Direction</dt><dd>Intelligent Robotics Engineering <span>(planned)</span></dd></div>
+            <div class="row"><dt>Exchange</dt><dd>NTU Singapore, GEM Trailblazer <span>Jan–May 2027</span></dd></div>
+            <div class="row"><dt>Focus</dt><dd>Robotics · Mechanical design · Programming</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">02</span><h2>Projects</h2><span class="cn">项目</span></div>
+      <div class="projects">
+
+        <article class="proj reveal">
+          <span class="idx">P.01</span>
+          <div>
+            <h3 class="proj-title">ModuDose<span class="cn">模块化自动配药系统</span></h3>
+            <p class="proj-desc">A modular automated medication-dispensing system, built as a team entry for the PolyU Micro Fund. Hardware, mechanism and product thinking in one build — the kind of problem where the engineering has to work for real people, every day.</p>
+            <div class="proj-meta"><span>TEAM PROJECT</span><span>POLYU MICRO FUND</span><span>MEDICAL DEVICE</span></div>
+          </div>
+          <span class="no-link">COMPETITION<br />ENTRY</span>
+        </article>
+
+        <a class="proj reveal" href="https://github.com/Leehuailin" target="_blank" rel="noopener">
+          <span class="idx">P.02</span>
+          <div>
+            <h3 class="proj-title">EIE1005 Image Batch Processing<span class="cn">图像批处理</span></h3>
+            <p class="proj-desc">A Python team project for batch image processing, developed collaboratively on GitHub as <span class="mono" style="font-size:.92em">25-26sem2-EIE1005-TEAMWORK</span> — splitting work across a team, reviewing each other’s code, and shipping one pipeline.</p>
+            <div class="proj-meta"><span>PYTHON</span><span>TEAM PROJECT</span><span>GITHUB</span></div>
+          </div>
+          <span class="proj-go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="proj reveal" href="https://github.com/Leehuailin" target="_blank" rel="noopener">
+          <span class="idx">P.03</span>
+          <div>
+            <h3 class="proj-title">Linear Algebra for Everyone<span class="cn">线性代数笔记</span></h3>
+            <p class="proj-desc">A study-notes site working through Gilbert Strang’s linear algebra — matrices, vector spaces and transformations written up to be understood, not just passed. The maths underneath every robot that moves.</p>
+            <div class="proj-meta"><span>NOTES SITE</span><span>GILBERT STRANG</span><span>GITHUB</span></div>
+          </div>
+          <span class="proj-go" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">03</span><h2>Journey</h2><span class="cn">轨迹</span></div>
+      <div class="journey reveal">
+        <div class="leg">
+          <div class="pin"></div>
+          <div class="when">ORIGIN</div>
+          <h3>Chongqing<span>重庆</span></h3>
+          <p>Home. Where the interest in how things work — and how to make them work better — started.</p>
+          <span class="state">HOME BASE</span>
+        </div>
+        <div class="leg now">
+          <div class="pin"></div>
+          <div class="when">NOW · YEAR 2</div>
+          <h3>Hong Kong<span>香港</span></h3>
+          <p>BEng Mechanical Engineering at PolyU, heading toward Intelligent Robotics Engineering. Statics, design, team builds, and a lot of problem sets.</p>
+          <span class="state">● CURRENT</span>
+        </div>
+        <div class="leg next">
+          <div class="pin"></div>
+          <div class="when">JAN – MAY 2027</div>
+          <h3>Singapore<span>新加坡</span></h3>
+          <p>One semester at Nanyang Technological University on the GEM Trailblazer exchange — new campus, new courses, same direction.</p>
+          <span class="state">NEXT STOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" style="padding:0">
+    <div class="wrap contact-in">
+      <div class="sec-head reveal"><span class="no">04</span><h2>Contact</h2><span class="cn">联系</span></div>
+      <h2 class="reveal">Code, projects &amp;<br />works in progress<span>.</span></h2>
+      <p class="reveal">Everything public lives on GitHub — coursework, notes and experiments. If you’re building something mechanical, robotic, or somewhere in between, that’s the best place to find me.</p>
+      <a class="btn solid reveal" href="https://github.com/Leehuailin" target="_blank" rel="noopener">github.com/Leehuailin ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 LEE HUAILIN 李怀林</span>
+    <span>CHONGQING → HONG KONG → SINGAPORE</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll reveal */
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add("in"); });
+  }
+
+})();
+</script>
 </body>
 </html>
